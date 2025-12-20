@@ -40,7 +40,6 @@ Lot of similarities involved
 - https://github.com/iam-veeramalla/hello-world-mlops
 - https://github.com/iam-veeramalla/mlops-zero-to-hero
 
-
 # CICD
 
 - Github actions ci.yml to help Data Scienets train a model and generate model.pkl and ci.yml is placed under .github folder in this repo.
@@ -51,9 +50,47 @@ Lot of similarities involved
 - Cannot use GIT ? --> KB to TB size (Git is not for GB or TB data)
 - GIT becomes extremely slow/ Cost ineffective / Large files not tolerated
 - Answer: DVC(VC).---> save models AWS S3 or Azure Blob or GCS (verison control happens there) (Also more durable 99.9999999999%)
-- dvc add/dvc push/dvc config for version control 
+- dvc add/dvc push/dvc config for version control
 - Even to pull we need this config and run dvc pull.(Push DVC config to GIT. this is where GIT comes into play)
 
 # DVC Useful Repos:
 
-https://github.com/iam-veeramalla/Wine-Prediction-Model
+- https://github.com/iam-veeramalla/Wine-Prediction-Model
+
+# Experiment Tracking
+
+# MLFlow
+
+- Used for Experiment Tracking
+- MLOps Engineer will setup MLflow for org (VM, Fargate, Kube)
+- Data Scientist (Connect to MLflow instance and log info)
+- So All tracking of experiment is at one place
+
+```
+mlflow ui --backend-store-uri sqlite:///mlflow.db --port 7006
+```
+
+- https://community-charts.github.io/docs/charts/mlflow/basic-installation
+
+
+# Local Kubernetes Using Kind or MiniKube
+
+```
+fc -l 1 | grep helm
+```
+
+- brew install mlflow kubectl helm
+- kind create cluster --name=mlflow-cluster
+- KIND is simply Kubernetes in Docker
+- MLFlow setup in Kubernetes
+- helm repo add community-charts https://community-charts.github.io/helm-charts
+- helm repo update
+- helm install mlflow-community community-charts/mlflow
+- helm list
+- helm uninstall mlflow-community
+- kind delete cluster --name mlflow-cluster
+
+
+# MLflow production setup using Postgres doc
+
+- Please refer to the below document for the next lecture:  https://community-charts.github.io/docs/charts/mlflow/postgresql-backend-installation
