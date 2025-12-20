@@ -39,3 +39,21 @@ Lot of similarities involved
 
 - https://github.com/iam-veeramalla/hello-world-mlops
 - https://github.com/iam-veeramalla/mlops-zero-to-hero
+
+
+# CICD
+
+- Github actions ci.yml to help Data Scienets train a model and generate model.pkl and ci.yml is placed under .github folder in this repo.
+- Docker Build and Deploy using Dockerfile and run the same scenario inside the docker repo via local.
+
+# DVC: Data Version Control
+
+- Cannot use GIT ? --> KB to TB size (Git is not for GB or TB data)
+- GIT becomes extremely slow/ Cost ineffective / Large files not tolerated
+- Answer: DVC(VC).---> save models AWS S3 or Azure Blob or GCS (verison control happens there) (Also more durable 99.9999999999%)
+- dvc add/dvc push/dvc config for version control 
+- Even to pull we need this config and run dvc pull.(Push DVC config to GIT. this is where GIT comes into play)
+
+# DVC Useful Repos:
+
+https://github.com/iam-veeramalla/Wine-Prediction-Model
