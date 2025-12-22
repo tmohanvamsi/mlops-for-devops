@@ -121,3 +121,10 @@ helm install mlflow community-charts/mlflow \
 psql "host=mlflow-db.c0t8iqkuot4s.us-east-1.rds.amazonaws.com port=5432 user=postgres dbname=mlflow" -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO mlflow_user;"
 
 
+# Intent Classifier VM
+
+# Important Note
+ 
+Please refer to the Virtual Machines branch of Intent Classifier repo for this section.
+- Link:
+- https://github.com/iam-veeramalla/Intent-classifier-model/tree/virtual-machines
