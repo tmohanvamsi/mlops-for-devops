@@ -94,3 +94,30 @@ fc -l 1 | grep helm
 # MLflow production setup using Postgres doc
 
 - Please refer to the below document for the next lecture:  https://community-charts.github.io/docs/charts/mlflow/postgresql-backend-installation
+
+
+# postgres db creation
+
+CREATE DATABASE mlflow;
+CREATE USER mlflow_user WITH PASSWORD 'mlflow_pass';
+GRANT ALL PRIVILEGES ON DATABASE mlflow TO mlflow_user;
+GRANT ALL PRIVILEGES ON SCHEMA public TO mlflow_user;
+
+kubectl create ns mlflow
+
+helm install mlflow community-charts/mlflow \
+  --namespace mlflow \
+  --set backendStore.databaseMigration=true \
+  --set backendStore.postgres.enabled=true \
+  --set backendStore.postgres.host=mlflow-db.c0t8iqkuot4s.us-east-1.rds.amazonaws.com \
+  --set backendStore.postgres.port=5432 \
+  --set backendStore.postgres.database=mlflow \
+  --set backendStore.postgres.user=mlflow_user \
+  --set backendStore.postgres.password=mlflow_pass
+
+
+
+  psql "host=mlflow-db.c0t8iqkuot4s.us-east-1.rds.amazonaws.com port=5432 user=postgres dbname=mlflow" -c "GRANT ALL ON SCHEMA public TO mlflow_user;"
+psql "host=mlflow-db.c0t8iqkuot4s.us-east-1.rds.amazonaws.com port=5432 user=postgres dbname=mlflow" -c "ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO mlflow_user;"
+
+
